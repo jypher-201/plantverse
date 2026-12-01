@@ -85,3 +85,25 @@
 }
 .hint { margin: 0 0 16px; color: var(--muted); font-size: 16px; line-height: 1.4; }
 .btn-stack { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+
+/* show / hide password button */
+.pw-wrap { position: relative; display: block; margin-top: 6px; }
+.auth-card .pw-wrap input { margin-top: 0; padding-right: 46px; }
+.pw-toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.pw-toggle:hover { color: var(--pink-deep); background: rgba(255, 95, 162, 0.12); }
+.pw-toggle:focus-visible { outline: 3px solid var(--pink-deep); outline-offset: 1px; }
