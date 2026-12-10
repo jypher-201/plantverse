@@ -1,0 +1,120 @@
+.ld-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.ld-stage {
+  position: relative;
+  width: 220px;
+  height: 260px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.ld-glow {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  width: 200px;
+  height: 200px;
+  margin-left: -100px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 160, 205, 0.65), rgba(123, 227, 155, 0.35) 55%, transparent 72%);
+  animation: ld-pulse 2.4s ease-in-out infinite;
+}
+.ld-plant {
+  position: relative;
+  z-index: 1;
+  transform-origin: 50% 100%;
+  animation: ld-grow 2.4s ease-in-out infinite;
+}
+
+/* water drops falling onto the plant */
+.ld-drop {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  width: 10px;
+  height: 10px;
+  border-radius: 0 50% 50% 50%;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #c4f0ff, #5fc4f5);
+  opacity: 0;
+  animation: ld-fall 2.4s ease-in infinite;
+}
+.ld-drop.d1 { left: 42%; }
+.ld-drop.d2 { left: 54%; animation-delay: 0.8s; }
+.ld-drop.d3 { left: 62%; animation-delay: 1.6s; }
+
+.ld-title {
+  margin: 18px 0 14px;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+}
+.ld-dots { display: inline-flex; gap: 4px; margin-left: 8px; }
+.ld-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pink-deep);
+  animation: ld-bounce 1.2s ease-in-out infinite;
+}
+.ld-dots i:nth-child(2) { animation-delay: 0.15s; }
+.ld-dots i:nth-child(3) { animation-delay: 0.3s; }
+
+.ld-bar { width: 220px; height: 8px; border-radius: 999px; background: rgba(43, 26, 61, 0.1); overflow: hidden; }
+.ld-bar span {
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--pink), var(--green));
+  animation: ld-slide 1.4s ease-in-out infinite;
+}
+.ld-hint { min-height: 2.6em; max-width: 34ch; margin: 14px 0 0; color: var(--muted); font-size: 15px; }
+
+@keyframes ld-grow { 0%, 100% { transform: scale(0.88); } 50% { transform: scale(1); } }
+@keyframes ld-pulse { 0%, 100% { transform: scale(0.9); opacity: 0.7; } 50% { transform: scale(1.05); opacity: 1; } }
+@keyframes ld-fall {
+  0% { top: 0; opacity: 0; }
+  15% { opacity: 1; }
+  75% { opacity: 1; }
+  100% { top: 130px; opacity: 0; }
+}
+@keyframes ld-bounce { 0%, 80%, 100% { transform: translateY(0); opacity: 0.4; } 40% { transform: translateY(-6px); opacity: 1; } }
+@keyframes ld-slide { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
+
+/* small spinner for buttons */
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  vertical-align: -2px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: ld-spin 0.7s linear infinite;
+}
+@keyframes ld-spin { to { transform: rotate(360deg); } }
+
+/* grey shimmer blocks while the chart loads */
+.skeleton {
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(43, 26, 61, 0.06) 25%, rgba(43, 26, 61, 0.13) 37%, rgba(43, 26, 61, 0.06) 63%);
+  background-size: 400% 100%;
+  animation: ld-shimmer 1.4s ease infinite;
+}
+.chart-skeleton { flex: 1; min-height: 120px; }
+@keyframes ld-shimmer { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ld-glow, .ld-plant, .ld-drop, .ld-dots i, .spinner, .skeleton { animation: none; }
+  .ld-bar span { animation: none; width: 100%; }
+}

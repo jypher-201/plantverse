@@ -92,7 +92,7 @@ export default function Pair({ onDone, onLogout }) {
         {error && <p className="auth-error" role="alert">{error}</p>}
 
         <button className="btn btn-block" type="submit" disabled={busy || !name.trim()}>
-          {busy ? 'Planting...' : 'Plant it'}
+          {busy ? (<><span className="spinner" />Planting</>) : 'Plant it'}
         </button>
       </form>
     </div>

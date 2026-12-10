@@ -4,6 +4,8 @@ import Landing from './pages/Landing';
 import Auth from './pages/Auth';
 import Home from './pages/Home';
 import ServerDown from './components/ServerDown';
+import LoadingScreen from './components/LoadingScreen';
+import './components/loading.css';
 
 export default function App() {
   const [session, setSession] = useState('loading'); // 'loading' | 'out' | 'in' | 'offline'
@@ -39,7 +41,7 @@ export default function App() {
     setSession('out');
   }, []);
 
-  if (session === 'loading') return <p style={{ padding: 24 }}>Loading...</p>;
+  if (session === 'loading') return <LoadingScreen message="Waking up PlantVerse" />;
   if (session === 'offline') return <ServerDown message={offlineMessage} onRetry={retry} />;
 
   if (session === 'out') {

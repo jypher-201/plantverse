@@ -104,7 +104,7 @@ export default function Auth({ onLoggedIn, onBack, initialMode = 'login' }) {
         {error && <p className="auth-error" role="alert">{error}</p>}
 
         <button className="btn btn-block" type="submit" disabled={busy}>
-          {busy ? 'Please wait...' : mode === 'login' ? 'Log in' : 'Register'}
+          {busy ? (<><span className="spinner" />Please wait</>) : mode === 'login' ? 'Log in' : 'Register'}
         </button>
 
         <p className="switch">

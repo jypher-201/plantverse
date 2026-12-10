@@ -45,6 +45,8 @@ export default function HistoryPanel() {
   const [hours, setHours] = useState(1);
   const [readings, setReadings] = useState([]);
   const [events, setEvents] = useState([]);
+  const [loadedFor, setLoadedFor] = useState(null);
+  const loaded = loadedFor === hours;
 
   // Fetch both lists now and every 5 seconds; restart when the range changes
   useEffect(() => {
@@ -59,6 +61,7 @@ export default function HistoryPanel() {
         if (cancelled) return;
         setReadings(r);
         setEvents(w);
+        setLoadedFor(hours);
       } catch {
         // keep showing the last data; the dashboard already shows a connection banner
       }
@@ -111,7 +114,9 @@ export default function HistoryPanel() {
         )}
       </div>
 
-      {tab === 'chart' ? (
+      {!loaded ? (
+  <div className="skeleton chart-skeleton" />
+) : tab === 'chart' ? (
         data.length < 2 ? (
           <p className="empty-note">
             {data.length === 0

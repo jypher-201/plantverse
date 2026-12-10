@@ -6,6 +6,7 @@ import Dashboard from './Dashboard';
 import './landing.css';
 import './auth.css';
 import ServerDown from '../components/ServerDown';
+import LoadingScreen from '../components/LoadingScreen';
 
 export default function Home({ onLogout }) {
   const [view, setView] = useState('loading'); // 'loading' | 'pair' | 'ready' | 'error'
@@ -36,12 +37,5 @@ export default function Home({ onLogout }) {
   if (view === 'ready') return <Dashboard onLogout={onLogout} />;
   if (view === 'error') return <ServerDown message={message} onRetry={retry} />;
 
-  return (
-    <div className="landing auth-page">
-      <div className="auth-card glass">
-        <PlantCharacter state="okay" size={120} />
-        <p className="auth-sub">Looking for your plant...</p>
-      </div>
-    </div>
-  );
+    return <LoadingScreen message="Looking for your plant" />;
 }

@@ -3,6 +3,7 @@ import { api } from '../api';
 import PlantCharacter from '../components/PlantCharacter';
 import ServerDown from '../components/ServerDown';
 import HistoryPanel from '../components/HistoryPanel';
+import LoadingScreen from '../components/LoadingScreen';
 import './landing.css';
 import './auth.css';
 import './dashboard.css';
@@ -76,7 +77,7 @@ export default function Dashboard({ onLogout }) {
 
   if (!plant) {
     if (error) return <ServerDown message={error} onRetry={load} />;
-    return <p style={{ padding: 24 }}>Loading your plant...</p>;
+    return <LoadingScreen message="Loading your plant" />;
   }
 
   const waiting = !plant.lastReadingAt;
@@ -126,7 +127,7 @@ export default function Dashboard({ onLogout }) {
           )}
 
           <button className="btn btn-big water" onClick={handleWater} disabled={watering}>
-            {watering ? 'Watering...' : 'I watered it'}
+            {watering ? (<><span className="spinner" />Watering</>) : 'I watered it'}
           </button>
           <small className="note">Your plant's mood recovers when the sensor feels wet soil.</small>
         </section>
