@@ -1,6 +1,9 @@
 const DECAY_SPEED = Number(process.env.DECAY_SPEED || 1); // 60 makes 1 minute act like 1 hour (for demos)
 const OFFLINE_AFTER_MIN = 15; // no readings for this long = sensor offline
 
+// The device counts as online if a reading arrived within this many real seconds
+const ONLINE_WINDOW_SEC = Number(process.env.ONLINE_WINDOW_SEC || 40);
+
 function stateFromScore(score) {
   if (score >= 80) return 'Thriving';
   if (score >= 60) return 'Okay';
@@ -34,6 +37,7 @@ function calculateMood(recentReadings, lastWateredAt, now = Date.now()) {
 
   // 3. Staleness penalty: no new readings makes the plant wilt (max 20)
   const lastAt = new Date(recentReadings[0].created_at).getTime();
+  const secondsSinceReading = (now - lastAt) / 1000;
   const minsSinceReading = ((now - lastAt) / 60000) * DECAY_SPEED;
   const stalePenalty = Math.min(20, Math.max(0, minsSinceReading - OFFLINE_AFTER_MIN) * 0.5);
 
@@ -43,7 +47,7 @@ function calculateMood(recentReadings, lastWateredAt, now = Date.now()) {
     score,
     state: stateFromScore(score),
     avgMoisture: Math.round(avg),
-    online: minsSinceReading <= OFFLINE_AFTER_MIN,
+    online: secondsSinceReading <= ONLINE_WINDOW_SEC,
   };
 }
 
